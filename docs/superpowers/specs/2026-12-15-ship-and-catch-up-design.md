@@ -96,15 +96,14 @@ committed list (a ratchet like `story-coverage.baseline.json`, which only shrink
 8. The six unlanded plan branches: one merge decision each, recorded in
    `docs/design-system/decisions.md`.
 
-### W4b · Take the smoke test off placehold.co
+### W4b · Take the smoke test off placehold.co (done on this branch)
 
-`reference-strip`, `generation-panel`, `feature-card-row` and `frame-strip` load
-their demo images from `https://placehold.co`. `e2e/smoke.spec.ts` calls
-`page.goto`, which waits for `load`, so a slow third-party host times the smoke
-out on whichever of those pages it hits; this PR's own CI failed that way twice,
-on different pages. Serve the demo images from `public/` (or inline SVG) so
-every PR is not hostage to that host. Land this before W4, because every PR in
-the backlog runs the same smoke.
+`reference-strip`, `generation-panel`, `feature-card-row`, `frame-strip` and
+`track-list` demos load thumbnails from `https://placehold.co`. `page.goto` waits
+for `load`, so a slow host timed the smoke out on whichever of those pages it
+hit; this PR's CI failed that way twice, on different pages. The smoke now
+answers placehold.co requests locally with `page.route`. The demos keep their
+URLs, because the examples are code a consumer reads and copies.
 
 ### W5 · Make CONTINUE.md true
 
