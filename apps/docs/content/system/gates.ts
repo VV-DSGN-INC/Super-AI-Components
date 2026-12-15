@@ -184,10 +184,15 @@ export const GATE_ROWS: GateRow[] = [
         file: "apps/docs/content/system/pages.test.ts",
         protects: "These pages cite real files, type no numbers and keep the writing rules.",
       },
+      {
+        file: "apps/docs/scripts/lib/ladder-ratchet.test.ts",
+        protects: "No ds-architecture claim goes unmet unless the baseline already carries it.",
+      },
     ],
     ledgers: [
       "apps/docs/cssvars-liveness.baseline.json",
       "apps/docs/scripts/lib/contract-coverage.baseline.json",
+      "apps/docs/scripts/lib/ladder-unmet.baseline.json",
       "apps/docs/scripts/lib/story-coverage.baseline.json",
       "apps/storybook/a11y-exclusions.baseline.json",
     ],

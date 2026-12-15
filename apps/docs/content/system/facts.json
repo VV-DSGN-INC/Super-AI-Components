@@ -2,7 +2,7 @@
   "generated": "Derived by `cd apps/docs && pnpm facts:emit`. Do not edit by hand.",
   "ciSteps": 12,
   "contracts": 137,
-  "ledgers": 4,
+  "ledgers": 5,
   "prosePages": 34,
   "ruleBlockers": 17,
   "rules": 21,
