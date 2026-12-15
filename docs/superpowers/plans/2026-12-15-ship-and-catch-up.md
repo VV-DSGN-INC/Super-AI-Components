@@ -48,3 +48,27 @@ Waits on: Nick adding the `VERCEL_TOKEN` Actions secret.
    catalog paragraph quotes `check:contract`.
 2. `CLAUDE.md` Conventions: correct the deploy sentence.
 3. If a hand number remains, add a test pinning it to the manifest.
+
+## Task 6 · Agent-readable contracts (W6)
+
+1. Add `strength`, `invalidCombinations` and `keyboard` to the guidance schema,
+   field names matching Minimal Design System's contract schema.
+2. Fill them for one family, `pnpm contract:emit`, and check the emitted
+   `.meta.json` and `llms*` carry them.
+3. Make `contract-emit.test.ts` require them; roll out family by family.
+
+## Task 7 · Storybook manifest (W6, with Task 4 step 5)
+
+When moving to Storybook 10, target 10.3 or later; add `@storybook/addon-mcp`;
+confirm `/manifests/components.json` lists the registry stories.
+
+## Task 8 · Scripted chats (W6)
+
+Rewrite one chat-family case story with `@shadcn/helpers/ai-sdk` `createChat`;
+keep it only if the story and its interaction test get shorter and still pass
+`pnpm test:stories`.
+
+## Task 9 · A2UI spike (W6, after D5)
+
+One family as an A2UI 1.0 catalog (`"protocolVersion": "1.0"`), rendered with
+the React renderer in a workbench page. Write up what maps cleanly and what does not.

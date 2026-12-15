@@ -37,6 +37,8 @@ a safe order, and closes the cheap ladder claims.
 3. `CONTINUE.md` states nothing a command could tell you instead.
 4. Ladder: `10.1`, `09.5`, `01.6` met. `01.3` stays open on purpose (stock
    shadcn radius aliases), with a written reason.
+5. Contracts carry rule strength, invalid combinations and keys, in the same
+   shape as Minimal Design System's.
 
 ## Non-goals
 
@@ -117,14 +119,44 @@ the backlog runs the same smoke.
 - Optional gate: a test that fails when `CONTINUE.md` names a shipped count
   different from the manifest's. Only if W5's rewrite still leaves a number.
 
+### W6 · Outside developments worth taking (checked 2026-12-15)
+
+- **Storybook manifest and MCP.** Storybook serves `/manifests/components.json`
+  (components, props, stories, snippets) and an MCP server that reads it
+  ([docs](https://storybook.js.org/docs/ai/manifests)), documented from 10.3.
+  This repo is on Storybook 9, so W4.5's move to 10 should land on 10.3 or later
+  and add `@storybook/addon-mcp`. The registry's own `llms*.txt` corpus stays the
+  consumer surface; the manifest is for agents building inside this repo.
+- **Rule strength, invalid combinations, named keys.** Smashing Magazine
+  ([2026-12-08](https://www.smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/))
+  asks docs to label each rule must, must-not, should or should-not, to list
+  invalid variant combinations, and to name keys and focus return. The
+  guidance module that `pnpm contract:emit` derives `.meta.json` from has none
+  of the three. Add them to the guidance schema, in the same shape Minimal
+  Design System adds to its contracts (its spec of the same date, W8), so the
+  two schemas converge instead of forking again.
+- **Scripted chats for stories and tests.** `@shadcn/helpers/ai-sdk`'s
+  `createChat` mocks AI SDK chats, including human-in-the-loop approval steps,
+  with no model ([shadcn changelog](https://ui.shadcn.com/docs/changelog),
+  August 2026). Try it for the chat-family case stories in place of hand-built
+  message fixtures. Whether it replays AG-UI events was not confirmed in the
+  changelog; check before relying on it for `ag-ui-chat`.
+- **A2UI 1.0.** Google's protocol for agents replying with UI from a declared
+  component catalog reached 1.0, with React and SwiftUI renderers
+  ([InfoQ, 2026-12-07](https://infoq.com/news/2026/12/google-a2ui-1/)). This
+  registry already covers generative UI through OpenUI (`generated-body`,
+  `generated-chat`) and AG-UI (`ag-ui-chat`). Whether to also publish an A2UI
+  catalog is decision D5.
+
 ## Decisions for Nick
 
-| #   | Question                                                     | Recommendation                                                                   |
-| :-- | :----------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| D1  | Review `decisions-2026-11-21.md` (19 calls made without you) | Accept 1 to 19 except where you object; the list is short and each has a reason. |
-| D2  | The six questions gating `agent-surfaces-slice-1`            | Answer them in one sitting after W4.3; nothing else waits on them.               |
-| D3  | TypeScript 7 now or later                                    | Later (W4.6).                                                                    |
-| D4  | Delete or use `--sidebar-primary*`                           | Delete, unless a shell needs a primary-coloured sidebar item.                    |
+| #   | Question                                                     | Recommendation                                                                                                                                                               |
+| :-- | :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Review `decisions-2026-11-21.md` (19 calls made without you) | Accept 1 to 19 except where you object; the list is short and each has a reason.                                                                                             |
+| D2  | The six questions gating `agent-surfaces-slice-1`            | Answer them in one sitting after W4.3; nothing else waits on them.                                                                                                           |
+| D3  | TypeScript 7 now or later                                    | Later (W4.6).                                                                                                                                                                |
+| D4  | Delete or use `--sidebar-primary*`                           | Delete, unless a shell needs a primary-coloured sidebar item.                                                                                                                |
+| D5  | Publish the registry as an A2UI 1.0 catalog too?             | A spike after W4: derive a catalog for one family from the guidance module and render it with the A2UI React renderer beside `generated-body`. Decide from that, not before. |
 
 ## Test changes
 
