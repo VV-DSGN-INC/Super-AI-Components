@@ -35,6 +35,10 @@
         "reason": "context provider and hook; renders no DOM of its own"
       },
       {
+        "file": "apps/docs/registry/super-ai/ag-ui-chat.tsx",
+        "reason": "registry:lib adapter from AG-UI messages to chat props, plus one hook; no JSX"
+      },
+      {
         "file": "apps/docs/registry/super-ai/initials.tsx",
         "reason": "string helper that derives initials from a name; no JSX"
       },

@@ -7,6 +7,20 @@ import { MARKETING_ITEMS } from "../lib/marketing-catalog";
 import { architecturePage } from "../content/system/architecture.page";
 import { harnessPage } from "../content/system/harness.page";
 
+// Demo thumbnails load from placehold.co. page.goto waits for the load event,
+// which waits for every image, so a slow third-party host timed this gate out
+// on whichever image demo it reached (GH-141 failed that way twice, on
+// different pages, with a docs-only diff). Answer those requests locally: the
+// smoke checks this app, not someone else's CDN.
+const PLACEHOLDER_SVG =
+  "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect width='16' height='16' fill='lightgray'/></svg>";
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/^https:\/\/placehold\.co\//, (route) =>
+    route.fulfill({ status: 200, contentType: "image/svg+xml", body: PLACEHOLDER_SVG }),
+  );
+});
+
 test("home lists the catalog", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Super-AI-Components" })).toBeVisible();

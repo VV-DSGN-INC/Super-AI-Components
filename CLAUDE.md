@@ -103,10 +103,8 @@ Rules are typed records in `packages/ds-rules/src/`; the emitted `rules/*.json` 
 
 **Second documented limitation, and the important one:** the contrast rule catches only the _single-element_ shape. It cannot see the cross-component case — muted text in a child whose ancestor sets the muted background — and **every instance that has actually shipped broken was that shape.** `pnpm test:stories` is the real backstop.
 
-This checker is the most portable thing in the repo, and the sibling
-`Minimal Design System` **now runs the same records architecture** (its PR #49):
-`rules/{schema,core,local,tokens}.ts`, all ten core bans plus COL-9, and its own
-detector. The two have not converged on a schema — Super-AI has the structural
+The sibling `Minimal Design System` runs the same records architecture (its
+PR #49) with its own detector. The two have not converged on a schema — Super-AI has the structural
 routing, vendored demotion and `DS_RULES_DIR` seam; MDS has a scale ratchet,
 `exemptPatterns` selector stripping and a token-gate-allow comment, and neither
 has the other's. So an improvement here is still worth carrying across: say so
@@ -131,8 +129,8 @@ after a format, run the format again before assuming something else is wrong.
 - Every component ships with its story and its registry entry **in the same commit**. A component without a registry entry is invisible to consumers; a component without a story is untested.
 - Components are grouped into families and shipped in waves (`feat(wave-1.5): batch 3 — family E`). Keep a batch's components in one PR so the family reads as a set.
 - Semantic roles over presentation: prefer a correct `role`/`aria-*` on a primitive to a visually equivalent div. Past fixes in this repo have been exactly this (`pin role="note"` so a checkbox story stops reading as an open gate).
-- Branch per task; never commit to `main` directly. Deploys are manual, from `apps/docs`, and need the `weeeha` GitHub account — nothing deploys on merge.
-- Review budget: rounds 1-2 fix everything; from round 3 only a blocker holds the PR. → `docs/design-system/review-rounds.md`
+- Branch per task; never commit to `main` directly. `deploy.yml` deploys `main` after a green CI run; a manual deploy is the fallback (`CONTINUE.md` §7).
+- Review budget: rounds 1-2 fix everything; from round 3 only a blocker holds the PR. A change that weakens an existing test or gate, or leaves contract prose false, is a blocker. → `docs/design-system/review-rounds.md`
 
 ## Loops
 

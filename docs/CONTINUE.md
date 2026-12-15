@@ -4,7 +4,7 @@ A handoff for a fresh session. Read this top to bottom before touching
 anything; it is written so you can pick up mid-build without re-deriving what
 was already decided.
 
-**Last updated:** 2026-09-20, after the project review (`superpowers/specs/2026-09-17-project-review-remediation-design.md`) and PRs #58 to #61.
+**Last updated:** 2026-12-15. §1's state rows and §7's deploy table now name the command that answers them instead of a value; the prose below them is history unless it says otherwise. The open work is `superpowers/specs/2026-12-15-ship-and-catch-up-design.md`.
 The catalog has been complete since family O's twelve blocks (2026-08-11), and
 `contractExempt` has had no members since 2026-08-15.
 
@@ -16,13 +16,13 @@ ledgers moved out to `design-system/wave-history.md` — see §9.
 
 ## 1. Where things stand
 
-|          |                                                                                                                                                                                                                                                                                                                                               |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repo     | `VV-DSGN-INC/Super-AI-Components`                                                                                                                                                                                                                                                                                                             |
-| Branch   | `main`, at `530ebba`                                                                                                                                                                                                                                                                                                                          |
-| HEAD     | **PRs #53–#61 merged by 2026-09-20.** §1/§7 reconciliation, the sidebar-footer guard, the ScrollArea stub, the agentic contracts layer (#56), contract wave 2 (#57), the project review spec and plan (#58), the review-round budget (#59), the destructive-row a11y fix (#60) and the Harness and Architecture pages (#61)                   |
-| Pushed   | **Everything is pushed.** This row read "nothing is pushed, `origin/main` is still at PR #45" for five days after it stopped being true — see the note below                                                                                                                                                                                  |
-| Deployed | **Component code yes except two items, contracts layer no.** `pnpm prod:diff` on 2026-09-20 against `main` at `530ebba`: 134 items compared, 2 differ in code (`account-menu` and `thread-list`, from PR #60, not yet deployed), 114 lack their `.meta.json`, 18 are fully identical, and `/llms.txt`/`/llms-full.txt` 404 either way. See §7 |
+|          |                                                                                                                                                                                                                             |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repo     | `VV-DSGN-INC/Super-AI-Components`                                                                                                                                                                                           |
+| Branch   | `main`. Current commit: `git log -1 --oneline origin/main`                                                                                                                                                                  |
+| HEAD     | What landed recently: `git log --oneline -15 origin/main`                                                                                                                                                                   |
+| Pushed   | Unpushed work on this machine: `git log origin/main..HEAD` in each worktree. This row was once wrong for five days as prose (note below)                                                                                    |
+| Deployed | `cd apps/docs && pnpm build:registry && pnpm prod:diff --report-only`. `deploy.yml` deploys `main` after green CI, and needs the `VERCEL_TOKEN` Actions secret (unset from 2026-11-07, so deploys failed until it is added) |
 
 > **Why that `Pushed` row is called out rather than quietly corrected.** It was
 > written when the only `gh auth` account was a work account with `push: false`,
@@ -31,7 +31,7 @@ ledgers moved out to `design-system/wave-history.md` — see §9.
 > pinned by a gate or a test, and this table is prose. Treat it as prose, and
 > re-derive it from `git log origin/main` rather than believing it.
 
-**Catalog progress: 130 shipped. Nothing is planned, nothing is building.**
+**Catalog progress: `pnpm check:contract` prints the checked count; the manifest is the source. Nothing is planned, nothing is building.** The paragraph below is the history of how the count grew.
 Wave 14 (2026-10-21, D28) added the Shape of AI trust slice: A13 `ai-label` and N13–N16.
 Waves 15 and 16 (D30, D31) added D8, D9, N17, E11, K9, N18 and P3, plus seven states on six shipped items.
 11 cut (family G's 10 + O5, per decision D9 — do not revive them).
@@ -908,7 +908,7 @@ unless everything is identical, so it doubles as the post-deploy check.
 `PROD_URL=<preview url>` points it at a preview. The rules are in
 `scripts/lib/prod-diff.ts` and unit-tested; `--report-only` always exits 0.
 
-Deploys are manual, with the `weeeha` GitHub account. The Vercel project is
+`deploy.yml` deploys `main` after every green CI run, using the `VERCEL_TOKEN` Actions secret. A manual deploy, with the `weeeha` GitHub account, is the fallback: The Vercel project is
 `super-ai-components` with root directory `apps/docs`, so deploy from the root
 of a clean checkout, not from `apps/docs` (doubled path) and not from a working
 checkout (it uploads `.claude/worktrees`, over the file limit):
@@ -922,7 +922,7 @@ VERCEL_ORG_ID=team_a028ZfIo8cWgn1t63MHMUVfw VERCEL_PROJECT_ID=prj_Z0ri0CNPMxq5LJ
 The two IDs stand in for a `.vercel` link, which a fresh checkout lacks (§4,
 "Vercel project linking").
 
-Last measurement, 2026-09-20, against `main` at `530ebba`. The registry items
+The table below is the 2026-09-20 measurement, kept as history: re-run `prod:diff` for the current state. Last measurement, 2026-09-20, against `main` at `530ebba`. The registry items
 compared are byte-identical to `main`'s; the `llms*.txt` corpus compared is this
 branch's own copy, which does not change the result since production 404s it
 either way:

@@ -43,6 +43,16 @@ normal sweep — an automatic sync would let an unexercised stage travel.
   | `01.6` | every token reaches a consumer                                  | eight `--sidebar-*` tokens are declared and read by nothing in `registry/super-ai/**`.                                                                                   |
   | `09.1` | the instructions file describes both loops and the human gate   | `CLAUDE.md` is deliberately a map (see its own second heading); the loops live in `CONTINUE.md` §3.                                                                      |
 
+- **2026-12-15: `01.6`, `09.5` and `10.1` closed; `01.3` stays open by decision.**
+  `01.6`: the two `--sidebar-primary*` tokens read by nothing were deleted (the other
+  six `--sidebar-*` tokens gained readers before this). `09.5`: the blocker table in
+  `docs/design-system/review-rounds.md` names a weakened test or gate and false
+  contract prose, with a one-line pointer in `CLAUDE.md`. `10.1`: `ag-ui-chat` is a
+  `registry:lib` adapter with no JSX, so it joins `slotExempt`. `01.3` is the stock
+  shadcn radius scale, kept on purpose: diverging from it is a spec, not a fix.
+  `apps/docs/scripts/lib/ladder-ratchet.test.ts` now fails when a claim outside
+  `ladder-unmet.baseline.json` goes unmet, which is how `10.1` slipped in unseen.
+
 - **`09.3` closed 2026-09-18.** The review-round budget is
   `docs/design-system/review-rounds.md`, with a one-line pointer under
   Conventions in `CLAUDE.md` because the probe reads only that file. Four
